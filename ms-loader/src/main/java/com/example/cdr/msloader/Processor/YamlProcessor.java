@@ -3,6 +3,7 @@ package com.example.cdr.msloader.Processor;
 import com.example.cdr.msloader.Model.CdrLoader;
 import com.example.cdr.msloader.Model.CdrWrapper;
 import com.example.cdr.msloader.Service.CdrLoaderService;
+import com.example.cdr.msloader.Service.Validation.CdrValidationStrategy;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.dataformat.yaml.YAMLMapper;
 import org.slf4j.Logger;
@@ -21,8 +22,8 @@ public class YamlProcessor extends FileProcessor{
 
     private final YAMLMapper yamlMapper;
 
-    public YamlProcessor(@Lazy CdrLoaderService service, YAMLMapper yamlMapper) {
-        super(service);
+    public YamlProcessor(@Lazy CdrLoaderService service, YAMLMapper yamlMapper, CdrValidationStrategy validationStrategy) {
+        super(service, validationStrategy);
         this.yamlMapper = yamlMapper;
     }
 

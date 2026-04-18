@@ -18,7 +18,7 @@ import java.nio.file.Paths;
 @RestController
 public class CdrLoaderController {
     private final CdrLoaderService cdrLoaderService;
-    @Autowired
+
     public CdrLoaderController(CdrLoaderService cdrLoaderService) {
         this.cdrLoaderService = cdrLoaderService;
     }

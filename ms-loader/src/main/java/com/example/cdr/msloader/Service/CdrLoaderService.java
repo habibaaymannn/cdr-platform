@@ -21,7 +21,7 @@ import java.util.regex.Pattern;
 import static com.example.cdr.msloader.Model.ServiceTypeLoader.*;
 import com.example.cdr.msloader.Processor.*;
 
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 @Service
 public class CdrLoaderService {
     private static final Logger logger = LoggerFactory.getLogger(CdrLoaderService.class);

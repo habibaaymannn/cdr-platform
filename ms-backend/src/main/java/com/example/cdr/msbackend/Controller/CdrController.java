@@ -20,7 +20,7 @@ import java.util.regex.Pattern;
 
 import static com.example.cdr.msbackend.Model.ServiceType.*;
 
-@RequiredArgsConstructor(onConstructor_ = @Autowired)
+@RequiredArgsConstructor
 @RestController
 @RequestMapping("/cdrs")
 public class CdrController {
@@ -29,22 +29,21 @@ public class CdrController {
 
     @PostMapping
     @Transactional
-    @PreAuthorize("hasAuthority('cdr-write')")
+    @PreAuthorize("hasAuthority('ROLE_CDR_WRITE')")
     public Cdr create(@RequestBody CdrDTO dto) {
         return service.validateAndCreate(dto);
     }
 
-
     // get all CDRs
     @GetMapping
-    @PreAuthorize("hasAuthority('cdr-read')")
+//    @PreAuthorize("hasAuthority('cdr-read')")
     public List<Cdr> getAll() {
         return service.getAllCDRs();
     }
 
     // Read CDR by ID
     @GetMapping("/{id}")
-    @PreAuthorize("hasAuthority('cdr-read')")
+    @PreAuthorize("hasAuthority('ROLE_CDR_READ')")
     public ResponseEntity<Cdr> getById(@PathVariable Long id) {
         return service.getCDRById(id);
     }
@@ -52,7 +51,7 @@ public class CdrController {
     // Delete a CDR
     @DeleteMapping("/{id}")
     @Transactional
-    @PreAuthorize("hasAuthority('cdr-write')")
+    @PreAuthorize("hasAuthority('ROLE_CDR_WRITE')")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         return service.deleteCDR(id);
     }

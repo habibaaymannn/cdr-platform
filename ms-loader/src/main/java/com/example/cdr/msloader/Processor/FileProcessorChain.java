@@ -10,7 +10,6 @@ import java.nio.file.Path;
 public class FileProcessorChain {
     private final FileProcessor chain;
 
-    @Autowired
     public FileProcessorChain(FileProcessor csvProcessor, FileProcessor jsonProcessor, FileProcessor yamlProcessor, FileProcessor xmlProcessor) {
         csvProcessor.setNext(jsonProcessor);
         jsonProcessor.setNext(yamlProcessor);

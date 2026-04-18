@@ -26,5 +26,4 @@ public interface CdrMapper {
         //factory design pattern
         return ServiceType.valueOf(service);
     }
-
 }

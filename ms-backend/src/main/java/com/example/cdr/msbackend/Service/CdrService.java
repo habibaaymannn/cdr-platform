@@ -6,28 +6,20 @@ import com.example.cdr.msbackend.Model.Cdr;
 import com.example.cdr.msbackend.Repository.CdrRepository;
 import com.example.cdr.msbackend.Service.Validation.CdrValidationStrategy;
 import jakarta.persistence.EntityNotFoundException;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.regex.Pattern;
 
-
+@RequiredArgsConstructor
 @Service
 public class CdrService {
 
-    @Autowired
     private CdrRepository cdrRepository;
     private CdrMapper cdrMapper;
     private CdrValidationStrategy cdrValidationStrategy;
-
-    public CdrService(CdrMapper cdrMapper, CdrRepository cdrRepository, CdrValidationStrategy cdrValidationStrategy) {
-        this.cdrMapper = cdrMapper;
-        this.cdrRepository = cdrRepository;
-        this.cdrValidationStrategy = cdrValidationStrategy;
-    }
-
-    private static final Pattern URL_PATTERN = Pattern.compile("^(https?://).+");
 
 
     public List<Cdr> getAllCDRs() {
@@ -55,7 +47,6 @@ public class CdrService {
             throw new EntityNotFoundException("CDR not found with id: " + id);
         }
         cdrRepository.deleteById(id);
-        System.out.println("Deleted CDR with id: " + id);
         return ResponseEntity.noContent().build();
     }
 //    public void validateCdr(Cdr cdr) {

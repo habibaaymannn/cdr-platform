@@ -11,7 +11,7 @@ import java.time.format.DateTimeFormatter;
 
 @Mapper(componentModel = "spring")
 public interface CdrMapper {
-    @Mapping(source = "startTime" , target = "startTime", qualifiedByName = "formatDate")
+    @Mapping(target = "startTime", expression = "java(formatDate(cdr.getStartTime()))")
     @Mapping(target = "service", expression = "java(cdr.getService().name())")
     CdrDTO toCdrDTO(CdrLoader cdr);
 

@@ -3,9 +3,9 @@ package com.example.cdr.msloader.Service.Validation;
 import com.example.cdr.msloader.Model.CdrLoader;
 import com.example.cdr.msloader.Model.ServiceTypeLoader;
 import org.springframework.stereotype.Component;
-
 import java.util.HashMap;
 import java.util.Map;
+
 @Component
 public class CdrValidationStrategy {
     private final Map<ServiceTypeLoader, ServiceValidator> validators= new HashMap<>();

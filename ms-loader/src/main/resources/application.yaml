@@ -1,9 +1,14 @@
-spring:
+﻿spring:
   application:
     name: ms-loader
-
+  cloud:
+    config:
+      server:
+        git:
+          uri: https://github.com/habibaaymannn/spring-config-server-repo
+          clone-on-start: true
   datasource:
-    url: jdbc:postgresql://postgres:5432/cdr2_db
+    url: jdbc:postgresql://localhost:5432/cdr2_db
     username: postgres
     password: habiba@2005
     driver-class-name: org.postgresql.Driver
@@ -18,7 +23,7 @@ spring:
         format_sql: true
 
   kafka:
-    bootstrap-servers: kafka:9092
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9094}
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.apache.kafka.common.serialization.StringSerializer
@@ -29,7 +34,7 @@ spring:
 
 loader:
   directory:
-    path: /input
+    path: C:/IntelliJ IDEA 2024.2.4/Call_Detail_Record_Platform/ms-loader/src/main/resources/input
   schedule:
     rate: 60000
 
@@ -47,3 +52,5 @@ logging:
               BasicBinder: TRACE
       springframework:
         transaction: DEBUG
+server:
+  port: 8082

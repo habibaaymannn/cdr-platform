@@ -3,6 +3,7 @@ package com.example.cdr.msloader.Processor;
 import com.example.cdr.msloader.Model.CdrLoader;
 import com.example.cdr.msloader.Model.ServiceTypeLoader;
 import com.example.cdr.msloader.Service.CdrLoaderService;
+import com.example.cdr.msloader.Service.Validation.CdrValidationStrategy;
 import com.opencsv.CSVReader;
 import com.opencsv.exceptions.CsvValidationException;
 import lombok.RequiredArgsConstructor;
@@ -28,9 +29,8 @@ import static com.mysql.cj.conf.PropertyKey.logger;
 public class CsvProcessor extends FileProcessor {
     private static final Logger logger = LoggerFactory.getLogger(CsvProcessor.class);
 
-    @Autowired
-    public CsvProcessor(@Lazy CdrLoaderService service) {
-        super(service);
+    public CsvProcessor(@Lazy CdrLoaderService service, CdrValidationStrategy validationStrategy) {
+        super(service, validationStrategy);
     }
 
 
