@@ -1,10 +1,15 @@
-spring:
+﻿spring:
   application:
    name: ms-backend
-
-
+  security:
+    user:
+      roles: CDR_WRITE,CDR_READ
+    oauth2:
+      resourceserver:
+              jwt:
+                issuer-uri: http://keycloak:8080/realms/cdr-realm
   datasource:
-    url: jdbc:mysql://mysql:3306/cdr_db?useSSL=false&allowPublicKeyRetrieval=true
+    url: jdbc:mysql://localhost:3306/cdr_db
     username: root
     password: habiba@2005
     driver-class-name: com.mysql.cj.jdbc.Driver
@@ -16,6 +21,7 @@ spring:
       connection-test-query: SELECT 1
 
   jpa:
+    #show: true
     hibernate:
       ddl-auto: update
     show-sql: true
@@ -24,7 +30,7 @@ spring:
         dialect: org.hibernate.dialect.MySQL8Dialect
 
   kafka:
-    bootstrap-servers: kafka:9092
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9094}
     consumer:
       group-id: cdr-consumer-group
       auto-offset-reset: earliest
@@ -37,11 +43,7 @@ spring:
     topic: cdr-records
     admin:
       auto-create: true
-  security:
-    oauth2:
-      resourceserver:
-        jwt:
-          issuer-uri: http://keycloak:8080/realms/cdr-realm
+
 
 logging:
   level:
@@ -63,3 +65,6 @@ logging:
   error:
     include-message: always
     include-binding-errors: always
+
+server:
+  port: 8081

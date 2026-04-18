@@ -3,6 +3,7 @@ package com.example.cdr.msloader.Processor;
 import com.example.cdr.msloader.Model.CdrLoader;
 import com.example.cdr.msloader.Model.CdrWrapper;
 import com.example.cdr.msloader.Service.CdrLoaderService;
+import com.example.cdr.msloader.Service.Validation.CdrValidationStrategy;
 import com.fasterxml.jackson.dataformat.xml.XmlMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.fasterxml.jackson.datatype.jsr310.deser.LocalDateTimeDeserializer;
@@ -24,8 +25,8 @@ import java.util.List;
 public class XmlProcessor extends FileProcessor{
     private static final Logger logger = LoggerFactory.getLogger(XmlProcessor.class);
     private final XmlMapper xmlMapper;
-    public XmlProcessor(@Lazy CdrLoaderService service, XmlMapper xmlMapper) {
-        super(service);
+    public XmlProcessor(@Lazy CdrLoaderService service, XmlMapper xmlMapper, CdrValidationStrategy validationStrategy) {
+        super(service, validationStrategy);
         this.xmlMapper = xmlMapper;
     }
 

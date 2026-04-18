@@ -3,7 +3,6 @@ package com.example.cdr.msloader.Service.Validation;
 import com.example.cdr.msloader.Model.CdrLoader;
 import org.springframework.stereotype.Component;
 
-@Component
 public class SMSValidator implements ServiceValidator {
     @Override
     public void validate(CdrLoader cdrLoader) {

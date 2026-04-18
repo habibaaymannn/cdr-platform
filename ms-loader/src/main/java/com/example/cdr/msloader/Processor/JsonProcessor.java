@@ -2,6 +2,7 @@ package com.example.cdr.msloader.Processor;
 
 import com.example.cdr.msloader.Model.CdrLoader;
 import com.example.cdr.msloader.Service.CdrLoaderService;
+import com.example.cdr.msloader.Service.Validation.CdrValidationStrategy;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.fasterxml.jackson.datatype.jsr310.deser.LocalDateTimeDeserializer;
@@ -24,8 +25,8 @@ import static com.mysql.cj.conf.PropertyKey.logger;
 public class JsonProcessor extends FileProcessor{
     private static final Logger logger = LoggerFactory.getLogger(JsonProcessor.class);
     private final ObjectMapper objectMapper;
-    public JsonProcessor(@Lazy CdrLoaderService service, ObjectMapper objectMapper) {
-        super(service);
+    public JsonProcessor(@Lazy CdrLoaderService service, ObjectMapper objectMapper, CdrValidationStrategy validationStrategy) {
+        super(service, validationStrategy);
         this.objectMapper = objectMapper;
     }
 

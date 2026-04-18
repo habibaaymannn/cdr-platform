@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: ms-backend
+
+  cloud:
+    config:
+      uri: http://localhost:8888
+      fail-fast: true

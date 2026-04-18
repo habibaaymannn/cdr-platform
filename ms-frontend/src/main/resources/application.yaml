@@ -1,3 +1,9 @@
 spring:
   application:
     name: ms-frontend
+  cloud:
+    config:
+      server:
+        git:
+          uri: https://github.com/habibaaymannn/spring-config-server-repo
+          clone-on-start: true
