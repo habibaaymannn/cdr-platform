@@ -11,12 +11,12 @@ jobs:
       mysql:
         image: mysql:8
         env:
-          MYSQL_ROOT_PASSWORD: ${{ secrets.MYSQL_PASS }}
+          MYSQL_ROOT_PASSWORD: habiba@2005
           MYSQL_DATABASE: cdr_db
         ports:
           - 3306:3306
         options: >-
-          --health-cmd "mysqladmin ping -h localhost -uroot -p${{ secrets.MYSQL_PASS }}"
+          --health-cmd "mysqladmin ping -h localhost -uroot -phabiba@2005"
           --health-interval 5s
           --health-timeout 5s
           --health-retries 10
@@ -25,7 +25,7 @@ jobs:
         image: postgres:15
         env:
           POSTGRES_USER: postgres
-          POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASS }}
+          POSTGRES_PASSWORD: habiba@2005
           POSTGRES_DB: cdr2_db
         ports:
           - 5432:5432
